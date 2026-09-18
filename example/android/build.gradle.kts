@@ -2,6 +2,9 @@ allprojects {
     repositories {
         google()
         mavenCentral()
+        // stamina-android tant que Maven Central n'est pas publié : `./gradlew publishToMavenLocal` dans stamina-android/, ou JitPack
+        mavenLocal()
+        maven("https://jitpack.io")
     }
 }
 
