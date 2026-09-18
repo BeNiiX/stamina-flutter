@@ -1,0 +1,13 @@
+.dart_tool/
+build/
+.idea/
+*.iml
+.DS_Store
+example/ios/Pods/
+example/ios/.symlinks/
+example/ios/Flutter/ephemeral/
+example/android/.gradle/
+example/android/local.properties
+android/local.properties
+android/.gradle/
+.flutter-plugins-dependencies
