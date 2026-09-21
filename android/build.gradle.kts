@@ -75,6 +75,6 @@ kotlin {
 }
 
 dependencies {
-    implementation("io.getstamina:stamina-android:1.0.0")
+    implementation("com.github.BeNiiX:stamina-android:v1.0.0") // JitPack ; Maven Central à venir : io.getstamina:stamina-android:1.0.0
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
 }

@@ -3,7 +3,7 @@
 Fine couche Dart au-dessus des SDK natifs **StaminaKit** (iOS) et **stamina-android** : install
 attribué (Apple Search Ads via AdServices, Install Referrer, liens de tracking via matching), IDFA après
 le consentement ATT, GAID, sessions, revenu par source d'acquisition. Rien à brancher côté app.
-Spécification commune à tous les SDK : `../docs/13-SPEC-SDK.md`.
+Même comportement que les SDK STAMINA iOS, Android et React Native (spécification et suite de conformité communes).
 
 ## Installation
 
@@ -13,8 +13,20 @@ dependencies:
 ```
 
 iOS 15+ (CocoaPods ou Swift Package Manager — le plugin déclare `StaminaKit`), Android minSdk 24
-(dépendance `io.getstamina:stamina-android`). Aucune configuration native supplémentaire ; pour
-afficher le prompt ATT via le SDK, ajouter `NSUserTrackingUsageDescription` dans `Info.plist`.
+(dépendance `stamina-android`). Pour afficher le prompt ATT via le SDK, ajouter
+`NSUserTrackingUsageDescription` dans `Info.plist`.
+
+Tant que les SDK natifs ne sont pas sur CocoaPods trunk / Maven Central (voir CHANGELOG) :
+
+```ruby
+# ios/Podfile — uniquement si vous utilisez CocoaPods (inutile avec Swift Package Manager)
+pod 'StaminaKit', :git => 'https://github.com/BeNiiX/stamina-ios.git', :tag => 'v1.0.0'
+```
+
+```kotlin
+// android/settings.gradle.kts (ou build.gradle.kts racine) : dépôt JitPack
+dependencyResolutionManagement { repositories { maven("https://jitpack.io") } }
+```
 
 ## Usage
 
@@ -87,11 +99,16 @@ curl -s localhost:4999/__calls                     # install (sdk_platform flutt
 ```
 
 L'exemple pointe par défaut sur le serveur de conformité (`127.0.0.1:4999` iOS, `10.0.2.2:4999` Android),
-`--dart-define=STAMINA_ENDPOINT=` pour l'API réelle. Tant que les dépôts natifs ne sont pas publiés :
-`pod 'StaminaKit', :path => '../../../stamina-ios'` dans `example/ios/Podfile`, et
-`./gradlew publishToMavenLocal` dans `stamina-android/` (le plugin déclare `mavenLocal()` et JitPack).
-Si le projet vit dans un dossier synchronisé iCloud (`~/Desktop`), compiler depuis une copie ailleurs :
-codesign refuse les attributs `com.apple.fileprovider` (« detritus not allowed »).
+`--dart-define=STAMINA_ENDPOINT=` pour l'API réelle. `example/ios/Podfile` prend StaminaKit depuis
+GitHub (tag) et `example/android` depuis JitPack ; pour tester une version locale des natifs :
+`pod 'StaminaKit', :path => '../../../stamina-ios'` et `./gradlew publishToMavenLocal` dans
+`stamina-android/` (`mavenLocal()` est déjà déclaré). Si le projet vit dans un dossier synchronisé
+iCloud (`~/Desktop`), compiler depuis une copie ailleurs : codesign refuse les attributs
+`com.apple.fileprovider` (« detritus not allowed »).
 
 Les comportements (file, sessions, kill-switch, migration de stockage) sont ceux des SDK natifs, couverts
 par leur suite de conformité (14/14 chacun).
+
+## Licence
+
+MIT — voir `LICENSE`.

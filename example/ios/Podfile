@@ -30,8 +30,8 @@ flutter_ios_podfile_setup
 target 'Runner' do
   use_frameworks!
 
-  # StaminaKit depuis le workspace tant que le dépôt GitHub / CocoaPods trunk n'est pas publié
-  pod 'StaminaKit', :path => '../../../stamina-ios'
+  # StaminaKit depuis GitHub tant qu'il n'est pas sur CocoaPods trunk (ensuite : cette ligne devient inutile)
+  pod 'StaminaKit', :git => 'https://github.com/BeNiiX/stamina-ios.git', :tag => 'v1.0.0'
 
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
   target 'RunnerTests' do
