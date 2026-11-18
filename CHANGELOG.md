@@ -1,3 +1,8 @@
+## 1.1.0 — 2026-11-06
+
+- `extras.environment` envoyé avec l'install, via StaminaKit 1.2 et stamina-android 1.1 : le dashboard ne
+  compte que la production.
+
 ## 1.0.0 — 2026-09-21
 
 - Première version : pont vers StaminaKit (iOS) et stamina-android — configure, événements, onboarding,

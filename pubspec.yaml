@@ -1,6 +1,6 @@
 name: stamina_flutter
 description: "STAMINA attribution SDK for Flutter — install attribution, sessions and revenue per acquisition source, bridged to the native StaminaKit (iOS) and stamina-android SDKs."
-version: 1.0.0
+version: 1.1.0
 homepage: https://getstamina.io
 repository: https://github.com/BeNiiX/stamina-flutter
 

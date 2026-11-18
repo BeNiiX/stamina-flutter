@@ -1,5 +1,5 @@
 group = "io.getstamina.stamina_flutter"
-version = "1.0.0"
+version = "1.1.0"
 
 buildscript {
     val kotlinVersion = "2.4.0"
@@ -75,6 +75,6 @@ kotlin {
 }
 
 dependencies {
-    implementation("com.github.BeNiiX:stamina-android:v1.0.0") // JitPack ; Maven Central à venir : io.getstamina:stamina-android:1.0.0
+    implementation("com.github.BeNiiX:stamina-android:v1.1.0") // JitPack ; Maven Central à venir : io.getstamina:stamina-android:1.1.0
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
 }
