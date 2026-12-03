@@ -42,6 +42,7 @@ class StaminaConfig {
     this.deviceUserId,
     this.customerUserId,
     this.autoTrackSessions = true,
+    this.environment,
   });
 
   /// Clé plateforme (`stam_ios_live_…` / `stam_android_live_…`).
@@ -59,12 +60,27 @@ class StaminaConfig {
   /// Sessions automatiques (session_start / session_end, timeout 30 min).
   final bool autoTrackSessions;
 
+  /// Environnement du build, pour sortir les builds de test des chiffres (seul `production` compte).
+  /// Branchez-y votre propre variable (`--dart-define=APP_ENV=staging`, flavor…). Jeton
+  /// `[a-z0-9_-]{1,32}` après normalisation par le SDK natif (espaces retirés, minuscules ;
+  /// `prod` → `production`, `dev` / `development` → `debug`). Toute valeur autre que `production`
+  /// (`staging`, `internal`, `qa`…) compte comme un build de test. Une valeur hors format est ignorée
+  /// avec un avertissement `[STAMINA]` ; une valeur vide (un `--dart-define` non fourni) est ignorée
+  /// en silence.
+  ///
+  /// `null` (défaut) : réglage de build natif (clé `StaminaEnvironment` de l'`Info.plist`, meta-data
+  /// `io.getstamina.environment` du manifeste Android), sinon détection automatique (`simulator`,
+  /// `debug`, `testflight`, `production`). Un build de développement ou sur simulateur ne peut pas se
+  /// déclarer `production`.
+  final String? environment;
+
   Map<String, Object?> toMap() => {
         'apiKey': apiKey,
         'endpoint': endpoint,
         'deviceUserId': deviceUserId,
         'customerUserId': customerUserId,
         'autoTrackSessions': autoTrackSessions,
+        'environment': environment,
       };
 }
 
@@ -138,6 +154,9 @@ class Stamina {
 
   /// À appeler le plus tôt possible (`main()` après `WidgetsFlutterBinding.ensureInitialized()`).
   /// Non bloquant côté natif : l'install part en arrière-plan.
+  ///
+  /// `environment` : environnement du build (`staging`, `qa`, `production`…), voir
+  /// [StaminaConfig.environment]. Sans lui : réglage de build natif, puis détection automatique.
   static Future<void> configure({
     String? apiKey,
     String? iosApiKey,
@@ -146,6 +165,7 @@ class Stamina {
     String? deviceUserId,
     String? customerUserId,
     bool autoTrackSessions = true,
+    String? environment,
   }) {
     final key = apiKey ?? (Platform.isIOS ? iosApiKey : androidApiKey) ?? '';
     return configureWith(StaminaConfig(
@@ -154,6 +174,7 @@ class Stamina {
       deviceUserId: deviceUserId,
       customerUserId: customerUserId,
       autoTrackSessions: autoTrackSessions,
+      environment: environment,
     ));
   }
 
@@ -243,7 +264,7 @@ class Stamina {
     return TestResult((m['success'] as bool?) ?? false, (m['message'] as String?) ?? '');
   }
 
-  /// Diagnostic : signaux collectés par le natif.
+  /// Diagnostic : signaux collectés par le natif, dont `environment` (valeur résolue, celle envoyée au serveur).
   static Future<Map<String, Object?>> deviceInfo() => _p.deviceInfo();
 
   /// Vide la file immédiatement (remet le backoff à zéro).

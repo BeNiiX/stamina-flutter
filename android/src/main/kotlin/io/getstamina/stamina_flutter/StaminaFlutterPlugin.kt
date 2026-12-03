@@ -47,6 +47,9 @@ class StaminaFlutterPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
                     customerUserId = str("customerUserId"),
                     autoTrackSessions = call.argument<Boolean>("autoTrackSessions") ?: true,
                     sdkPlatform = "flutter",
+                    // Transmis tel quel (même vide) : normalisation, alias, garde-fou et repli sur la
+                    // meta-data `io.getstamina.environment` puis la détection sont faits par stamina-android.
+                    environment = call.argument<String>("environment"),
                 ))
                 result.success(null)
             }

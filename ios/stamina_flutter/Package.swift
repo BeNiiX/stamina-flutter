@@ -13,7 +13,7 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "FlutterFramework", path: "../FlutterFramework"),
-        .package(url: "https://github.com/BeNiiX/stamina-ios.git", from: "1.0.0"),
+        .package(url: "https://github.com/BeNiiX/stamina-ios.git", from: "1.2.0"),
     ],
     targets: [
         .target(

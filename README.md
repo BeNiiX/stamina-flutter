@@ -20,7 +20,7 @@ Tant que les SDK natifs ne sont pas sur CocoaPods trunk / Maven Central (voir CH
 
 ```ruby
 # ios/Podfile — uniquement si vous utilisez CocoaPods (inutile avec Swift Package Manager)
-pod 'StaminaKit', :git => 'https://github.com/BeNiiX/stamina-ios.git', :tag => 'v1.0.0'
+pod 'StaminaKit', :git => 'https://github.com/BeNiiX/stamina-ios.git', :tag => 'v1.2.0'
 ```
 
 ```kotlin
@@ -70,11 +70,64 @@ Quel que soit le code qui affiche le prompt ATT, le SDK natif relit le statut au
 et rattache l'IDFA à l'install dès qu'il est autorisé, une seule fois. Le GAID part avec l'install.
 `Stamina.requestTrackingAuthorization()` et `Stamina.syncAdvertisingId()` existent, facultatifs.
 
+### Environnement : garder les builds de test hors des chiffres
+
+Le SDK envoie l'environnement du build avec l'install, chaque lot d'événements et chaque `identify` ; le
+dashboard ne compte que `production`. Sans rien régler, il est détecté par le natif : `simulator`, `debug`,
+`testflight` (iOS), sinon `production`.
+
+**Une piste de test du Play Store (interne, fermée, ouverte) est un build release signé par Google : rien ne
+la distingue de la production sur l'appareil.** Pour la sortir des chiffres, comme un build de recette,
+déclarez l'environnement. Trois niveaux, par priorité décroissante :
+
+1. Dans le code Dart, avec votre propre variable :
+
+```dart
+// flutter build apk --dart-define=APP_ENV=staging   (non fourni : chaîne vide, ignorée en silence)
+await Stamina.configure(iosApiKey: '…', androidApiKey: '…', environment: const String.fromEnvironment('APP_ENV'));
+```
+
+2. Dans le build natif, sans toucher au code Dart :
+
+```kotlin
+// android/app/build.gradle.kts — par buildType ou par flavor
+android {
+    defaultConfig { manifestPlaceholders["staminaEnvironment"] = "production" }
+    buildTypes { getByName("debug") { manifestPlaceholders["staminaEnvironment"] = "debug" } }
+    productFlavors { create("internal") { manifestPlaceholders["staminaEnvironment"] = "internal" } }
+}
+```
+
+```xml
+<!-- android/app/src/main/AndroidManifest.xml, dans <application> -->
+<meta-data android:name="io.getstamina.environment" android:value="${staminaEnvironment}" />
+```
+
+```xml
+<!-- ios/Runner/Info.plist ; STAMINA_ENVIRONMENT défini par configuration dans un .xcconfig -->
+<key>StaminaEnvironment</key>
+<string>$(STAMINA_ENVIRONMENT)</string>
+```
+
+3. Sinon, la détection automatique.
+
+Valeur : un jeton `[a-z0-9_-]`, 32 caractères au plus, après retrait des espaces et passage en minuscules.
+`prod` vaut `production`, `dev` et `development` valent `debug`. Toute autre valeur (`staging`, `internal`,
+`qa`…) compte comme un build de test. Une valeur hors format est ignorée avec un avertissement `[STAMINA]` ;
+une valeur vide ou une variable de build non résolue (`$(…)`, `${…}`) est ignorée en silence. Dans les deux
+cas le SDK passe au niveau suivant.
+
+Garde-fou : un build de développement ou sur simulateur ne peut pas se déclarer `production` : la valeur est
+ignorée avec un avertissement et le SDK passe au niveau suivant (au bout, la valeur détectée `debug` ou
+`simulator`). `(await Stamina.deviceInfo())['environment']` donne la valeur
+retenue. La couche Dart transmet la valeur telle quelle : ces règles sont appliquées par StaminaKit et
+stamina-android.
+
 ## API
 
 | Méthode | Rôle |
 |---|---|
-| `configure(iosApiKey:, androidApiKey:, …)` / `configureWith(StaminaConfig)` | Init (non bloquante côté natif) |
+| `configure(iosApiKey:, androidApiKey:, …)` / `configureWith(StaminaConfig)` | Init (non bloquante côté natif) ; `environment:` facultatif |
 | `deviceUserId()` | Id anonyme persisté (à partager avec RevenueCat) |
 | `sendEvent(name, subtype:, params:)` | Événement ; `revenue`/`price` + `currency` pour le revenu |
 | `trackOnboardingStep(step, step:, params:)` | Étape d'onboarding typée |
@@ -91,7 +144,7 @@ et rattache l'IDFA à l'install dès qu'il est autorisé, une seule fois. Le GAI
 ## Développement
 
 ```bash
-flutter analyze && flutter test                    # 8 tests Dart : mapping du canal, linkRevenueCat (spec §9)
+flutter analyze && flutter test                    # 12 tests Dart : mapping du canal, environment (spec §13), linkRevenueCat (spec §9)
 node ../stamina-sdk-conformance/server.js &        # serveur mock
 cd example && flutter build ios --simulator --no-codesign   # StaminaKit via `pod … :path` tant que non publié
 xcrun simctl install booted build/ios/iphonesimulator/Runner.app && xcrun simctl launch booted io.getstamina.staminaFlutterExample

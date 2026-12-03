@@ -29,7 +29,10 @@ public class StaminaFlutterPlugin: NSObject, FlutterPlugin {
                 endpoint: str("endpoint"),
                 deviceUserId: str("deviceUserId"),
                 customerUserId: str("customerUserId"),
-                autoTrackSessions: (args["autoTrackSessions"] as? Bool) ?? true
+                autoTrackSessions: (args["autoTrackSessions"] as? Bool) ?? true,
+                // Transmis tel quel (même vide) : normalisation, alias, garde-fou et repli sur la clé
+                // `StaminaEnvironment` de l'Info.plist puis la détection sont faits par StaminaKit.
+                environment: args["environment"] as? String
             )
             config.sdkPlatform = "flutter"
             Stamina.configure(config)

@@ -51,6 +51,32 @@ void main() {
       'deviceUserId': 'd1',
       'customerUserId': null,
       'autoTrackSessions': true,
+      'environment': null,
+    });
+  });
+
+  group('environment (spec §13)', () {
+    test('configure transmet la valeur brute au natif, qui la normalise', () async {
+      await Stamina.configure(apiKey: 'stam_ios_test_x', environment: ' Staging ');
+      expect(calls.single.method, 'configure');
+      expect((calls.single.arguments as Map)['environment'], ' Staging ');
+    });
+
+    test('configureWith transmet aussi une valeur vide (ignorée en silence côté natif)', () async {
+      await Stamina.configureWith(const StaminaConfig(apiKey: 'stam_ios_test_x', environment: ''));
+      expect((calls.single.arguments as Map)['environment'], '');
+    });
+
+    test('sans option : null, le natif lit son réglage de build puis détecte', () async {
+      await Stamina.configure(apiKey: 'stam_ios_test_x');
+      final args = calls.single.arguments as Map;
+      expect(args.containsKey('environment'), true);
+      expect(args['environment'], isNull);
+    });
+
+    test('deviceInfo expose la valeur résolue par le natif', () async {
+      responder = (c) => c.method == 'deviceInfo' ? {'environment': 'staging', 'sdk_platform': 'flutter'} : null;
+      expect((await Stamina.deviceInfo())['environment'], 'staging');
     });
   });
 

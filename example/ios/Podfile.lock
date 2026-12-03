@@ -2,16 +2,16 @@ PODS:
   - Flutter (1.0.0)
   - integration_test (0.0.1):
     - Flutter
-  - stamina_flutter (1.0.0):
+  - stamina_flutter (1.1.0):
     - Flutter
-    - StaminaKit (~> 1.0)
-  - StaminaKit (1.0.0)
+    - StaminaKit (~> 1.2)
+  - StaminaKit (1.2.0)
 
 DEPENDENCIES:
   - Flutter (from `Flutter`)
   - integration_test (from `.symlinks/plugins/integration_test/ios`)
   - stamina_flutter (from `.symlinks/plugins/stamina_flutter/ios`)
-  - StaminaKit (from `../../../stamina-ios`)
+  - StaminaKit (from `https://github.com/BeNiiX/stamina-ios.git`, tag `v1.2.0`)
 
 EXTERNAL SOURCES:
   Flutter:
@@ -21,14 +21,20 @@ EXTERNAL SOURCES:
   stamina_flutter:
     :path: ".symlinks/plugins/stamina_flutter/ios"
   StaminaKit:
-    :path: "../../../stamina-ios"
+    :git: https://github.com/BeNiiX/stamina-ios.git
+    :tag: v1.2.0
+
+CHECKOUT OPTIONS:
+  StaminaKit:
+    :git: https://github.com/BeNiiX/stamina-ios.git
+    :tag: v1.2.0
 
 SPEC CHECKSUMS:
   Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
   integration_test: 4a889634ef21a45d28d50d622cf412dc6d9f586e
-  stamina_flutter: 747fa9409373387e1427c3b1afc22c1de50d7e2b
-  StaminaKit: 9fdb661a2ad383fc042d46820c7d8cb404d86fc1
+  stamina_flutter: d94ef5d4da7fdbd99a2bcad3ebe62232da38d671
+  StaminaKit: 5a80954426de075aebcc166af33c4ff140299cca
 
-PODFILE CHECKSUM: ac5e2048c5f4c8f03f7d23b55d10e57d92d03894
+PODFILE CHECKSUM: 921ac44bed044d922f2922952ecdb96c9f433f46
 
 COCOAPODS: 1.16.2
