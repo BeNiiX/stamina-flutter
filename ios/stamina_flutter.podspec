@@ -5,7 +5,7 @@ Pod::Spec.new do |s|
   s.description      = 'Thin Flutter bridge to the native STAMINA SDKs: install attribution, sessions, revenue per acquisition source.'
   s.homepage         = 'https://getstamina.io'
   s.license          = { :file => '../LICENSE' }
-  s.author           = { 'STAMINA' => 'hello@getstamina.io' }
+  s.author           = { 'STAMINA' => 'contact@getstamina.io' }
   s.source           = { :path => '.' }
   s.source_files     = 'stamina_flutter/Sources/stamina_flutter/**/*.swift'
   s.dependency 'Flutter'

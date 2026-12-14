@@ -16,7 +16,10 @@ iOS 15+ (CocoaPods ou Swift Package Manager — le plugin déclare `StaminaKit`)
 (dépendance `stamina-android`). Pour afficher le prompt ATT via le SDK, ajouter
 `NSUserTrackingUsageDescription` dans `Info.plist`.
 
-Tant que les SDK natifs ne sont pas sur CocoaPods trunk / Maven Central (voir CHANGELOG) :
+Avec Swift Package Manager (recommandé, `flutter config --enable-swift-package-manager`), StaminaKit est
+récupéré tout seul depuis GitHub. Avec CocoaPods, ajouter la ligne ci-dessous : le dépôt central CocoaPods
+(trunk) n'accepte plus de nouveaux pods depuis le 02/12/2026, StaminaKit n'y sera donc jamais publié.
+Côté Android, le dépôt JitPack (Maven Central à venir) :
 
 ```ruby
 # ios/Podfile — uniquement si vous utilisez CocoaPods (inutile avec Swift Package Manager)
