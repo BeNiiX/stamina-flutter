@@ -1,4 +1,4 @@
-## 1.1.0 — 2026-11-06
+## 1.1.0 — 2026-12-03
 
 - `extras.environment` envoyé avec l'install, via StaminaKit 1.2 et stamina-android 1.1 : le dashboard ne
   compte que la production.
